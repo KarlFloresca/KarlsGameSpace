@@ -1,0 +1,459 @@
+.header {
+    margin-top: 3rem;
+    height: 700px;
+    background-image: url(../assets/img/imgGallBG.png);
+    image-rendering: pixelated;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.colored{
+    color: green;
+}
+
+.header h1 {
+    color: rgb(0, 23, 0);
+    font-size: 6rem;
+    text-shadow: 0 0 10px rgba(255, 240, 173, 0.8), 0 0 20px rgba(179, 255, 0, 0.6);
+    margin-bottom: 20px;
+}
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.Tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+.tab-link {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.543);
+    color: rgb(0, 0, 0);
+    font-size: 1.2rem;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid rgba(0, 179, 255, 0.8);
+    border-radius: 5px;
+    text-transform: capitalize;
+    transition: all 0.3s ease;
+    position: relative;
+    min-width: 100px;
+}
+
+.tab-link:nth-child(1){
+    animation: slideInLeft 1s ease-in-out;
+}
+.tab-link:nth-child(2){
+   
+    animation: slideIn 2s ease-in-out;
+
+}
+.tab-link:nth-child(3){
+    animation: slideInRight 3s ease-in-out;
+
+}
+
+.tab-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 5px;
+    border: 3px solid rgba(52, 146, 186, 0.8);
+    filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.tab-link:hover::before {
+    opacity: 1;
+}
+
+.tab-link:hover {
+    color: #e0e0e0;
+    background-color: black;
+    transform: scale(1.1);
+}
+
+.family {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    background-image: url(../assets/img/familyBG.avif);
+}
+
+.scroll-container {
+    margin-top: 100px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 1rem;
+    width: 80%;
+    height: 90%;
+    scrollbar-width: none;
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
+}
+.item {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    background: rgba(255, 255, 255, 0.686);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: left;
+    box-sizing: border-box;
+    height: 500px;
+    display: flex;
+    flex-direction: row; 
+    align-items: center; 
+    gap: 20px;
+}
+
+.item img {
+    flex: 0 0 auto; 
+    max-width: 50%; 
+    max-height: 100%; /* Ensure it fits within the container height */
+    object-fit: cover; /* Maintain aspect ratio */
+    border-radius: 10px;
+}
+
+.item div {
+    margin-left: 5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Add space between elements inside the div */
+}
+
+.item div .name {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #fff; /* Set to white to highlight glowing effect */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                 0 0 20px rgba(0, 128, 255, 0.6),
+                 0 0 30px rgba(0, 255, 128, 0.4);
+    background: linear-gradient(90deg, #ff00ff, #00ffff, #ff0000);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    opacity: 0; /* Start invisible */
+    transform: translateY(30px) scale(0.9); /* Initial state */
+    animation: dazzlingFadeUp 1.5s ease-out forwards, glowingEffect 3s infinite alternate ease-in-out;
+}
+
+/* Keyframes for entry animation */
+@keyframes dazzlingFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.05); /* Slight overshoot */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1); /* Settle to normal */
+    }
+}
+
+/* Keyframes for continuous glowing effect */
+@keyframes glowingEffect {
+    0% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                     0 0 20px rgba(0, 128, 255, 0.6),
+                     0 0 30px rgba(0, 255, 128, 0.4);
+    }
+    100% {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 1),
+                     0 0 30px rgba(255, 0, 255, 0.8),
+                     0 0 40px rgba(255, 255, 0, 0.6);
+    }
+}
+
+.item div p {
+    font-size: 1rem;
+    margin: 0;
+    text-indent: 20px;
+    line-height: 2rem;
+    color: #666;
+}
+
+
+
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.scroll-btn:hover {
+    background-color: #0056b3;
+}
+
+.left-btn {
+    left: 10px;
+}
+
+.right-btn {
+    right: 10px;
+}
+
+
+
+
+.friends {
+    position: relative; /* Enable positioning for pseudo-element */
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: rgb(55, 55, 55);
+}
+
+
+
+.friends div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    position: relative; /* Keep content on top */
+    z-index: 1; /* Layer content above the blurred background */
+}
+
+.friends img {
+    max-width: calc(50% - 1.5rem);
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for images */
+.friends img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+
+.fun video{
+    width: 40%;
+    border-radius: 10px;
+}
+.me {
+    padding: 2rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    background-color: pink;
+    border-radius: 0px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.me img {
+    max-width: calc(50% - 1rem);
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    filter: brightness(0.9) saturate(1.1);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.me img:hover {
+    transform: scale(1.05);
+    filter: brightness(1) saturate(1.3);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+.cloud-container {
+    position: fixed; /* Ensures the container doesn't affect document flow */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden; /* Prevents clouds from appearing outside the viewport */
+    pointer-events: none; /* Makes the container non-interactive */
+}
+
+.cloud {
+    position: absolute;
+    height: auto;
+    width: 150px; /* Adjust size as needed */
+    animation: moveRight 10s;
+    image-rendering: pixelated;
+}
+
+@keyframes moveRight {
+    from {
+        transform: translateX(-350%);
+    }
+    to {
+        transform: translateX(1500%);
+    }
+}
+
+
+/* Tablet Screen (768px and below) */
+@media (max-width: 768px) {
+    .header {
+        height: 500px; /* Adjust height for smaller screens */
+        margin-top: 2rem;
+        background-size: cover;
+        padding: 1rem;
+    }
+
+    .header h1 {
+        font-size: 4rem; /* Scale down text size */
+        text-shadow: 0 0 5px rgba(255, 240, 173, 0.8), 0 0 10px rgba(179, 255, 0, 0.6);
+        margin-bottom: 15px;
+    }
+
+    .Tabs {
+        flex-direction: column; /* Stack tabs vertically */
+        gap: 15px;
+    }
+
+    .tab-link {
+        font-size: 1rem;
+        padding: 8px 15px;
+        min-width: auto;
+    }
+
+    .item {
+        flex-direction: column; /* Stack content vertically */
+        padding: 20px;
+        height: auto; /* Adjust height */
+    }
+
+    .item img {
+        max-width: 100%; /* Use full width */
+        margin-bottom: 20px; /* Add spacing */
+    }
+
+    .item div {
+        margin-left: 0;
+    }
+
+    .friends img, .me img {
+        max-width: 100%; /* Scale images */
+        height: auto; /* Adjust for proportional resizing */
+    }
+
+    .fun video {
+        width: 60%; /* Adjust video size */
+    }
+}
+
+/* Mobile Screen (320px and below) */
+@media (max-width: 320px) {
+    .header {
+        height: 400px;
+        margin-top: 0rem;
+        padding: 0.5rem;
+    }
+
+    .header h1 {
+        font-size: 3rem; /* Further reduce font size */
+        text-shadow: 0 0 3px rgba(255, 240, 173, 0.8), 0 0 6px rgba(179, 255, 0, 0.6);
+        margin-bottom: 10px;
+    }
+
+    .Tabs {
+        gap: 10px;
+    }
+
+    .tab-link {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+
+    .item {
+        padding: 15px;
+    }
+
+    .item img {
+        max-width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .item div {
+        gap: 15px;
+    }
+
+    .friends img, .me img {
+        max-width: 100%; /* Use entire width of container */
+        height: auto; /* Maintain aspect ratio */
+    }
+
+    .fun video {
+        width: 80%; /* Fit within the smaller screen */
+    }
+}
+

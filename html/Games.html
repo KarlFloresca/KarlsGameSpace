@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/global.css">
+    <style>
+        html {
+            background-image: url(../assets/img/ContactsBG.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .games-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 40px 50px;
+        }
+
+        .games-header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-top: 40px;
+        }
+
+        .games-header h1 {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #3492BA, 0 0 20px #3492BA, 0 0 40px rgba(52, 146, 186, 0.6);
+        }
+
+        .games-header p {
+            font-size: 1.2rem;
+            color: rgb(255, 244, 218);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 80px;
+            row-gap: 80px;
+            margin-bottom: 50px;
+            justify-items: center;
+            padding: 0 20px;
+        }
+
+        .game-card {
+            background: rgba(109, 109, 109, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            width: 180px;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(52, 146, 186, 0.5);
+            box-shadow: 0 10px 30px rgba(52, 146, 186, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            color: white;
+            background-color: rgb(49, 49, 49);
+            padding: 1.5em;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .games-header h1 {
+                font-size: 2rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <title>My Games - FlorescaKarl</title>
+</head>
+<body>
+    <nav class="navigationBar">
+        <h2>Welcome to my Game<span class="colored">Space</span></h2>
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            ☰
+        </button> 
+        <ul class="tabs">
+            <li>
+                <img src="../assets/icons/iconHome.png" alt="" class="im">
+                <a href="../index.html">Home</a>
+            </li>
+            <li>
+                <img src="../assets/icons/iconExp.png" alt="">
+                <a href="../index.html#experience">Experiences</a>
+            </li> 
+            <li>
+                <img src="../assets/icons/iconFamily.png" alt="">
+                <a href="../index.html#projects">Projects</a>
+            </li> 
+            <li> 
+                <img src="../assets/icons/iconProject.png" alt="">
+                <a href="../index.html#Skills">Skills</a>
+            </li>
+            <li>
+                <img src="../assets/icons/iconGallery.png" alt="">
+                <a href="./Gallery.html">Gallery</a>
+            </li>
+            <li>
+                <img src="../assets/icons/iconController.png" alt="">
+                <a href="./Games.html">My Games</a>
+            </li>
+            <li>
+                <img src="../assets/icons/iconContact.png" alt="">
+                <a href="./Contact.html">Contacts</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="games-container">
+        <div class="games-header">
+            <h1>My Game Collection</h1>
+            <p>Check out some of my games</p>
+        </div>
+
+        <div class="games-grid">
+            <!-- Empty card 1 -->
+            <div class="game-card">
+            </div>
+
+            <!-- Empty card 2 -->
+            <div class="game-card">
+            </div>
+
+            <!-- Empty card 3 -->
+            <div class="game-card">
+            </div>
+
+            <!-- Empty card 4 -->
+            <div class="game-card">
+            </div>
+
+            <!-- Empty card 5 -->
+            <div class="game-card">
+            </div>
+
+            <!-- Empty card 6 -->
+            <div class="game-card">
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2024 Karl Anthony T. Floresca. All rights reserved.
+    </div>
+
+    <audio src="../assets/sfx/retro-game-arcade-236133.mp3" loop autoplay volume="0.3" id="bgMusic"></audio>
+    <script>
+        // Set volume for background music
+        document.addEventListener("DOMContentLoaded", () => {
+            const bgMusic = document.getElementById('bgMusic');
+            if (bgMusic) {
+                bgMusic.volume = 0.3;
+            }
+        });
+    </script>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuToggle = document.querySelector(".menu-toggle");
+            const tabs = document.querySelector(".tabs");
+
+            if (menuToggle && tabs) {
+                menuToggle.addEventListener("click", () => {
+                    tabs.classList.toggle("active");  
+                });
+            }
+        });
+    </script>
+</body>
+</html>

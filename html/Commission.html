@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevWork - Expert Developers Ready When You Are</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/commission.css">
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <h2 class="logo">Dev<span class="highlight">Work</span></h2>
+            <ul class="nav-tabs" id="navTabs">
+                <li><a href="#home" class="nav-link active" data-tab="home">Home</a></li>
+                <li><a href="#devs" class="nav-link" data-tab="devs">Our Team</a></li>
+                <li><a href="#apply" class="nav-link" data-tab="apply">Apply as Dev</a></li>
+                <li><a href="#commissions" class="nav-link" data-tab="commissions">Get Started</a></li>
+                <li><a href="#profile" class="nav-link" data-tab="profile" id="profileTabLink" style="display: none;">My Profile</a></li>
+                <li><a href="#admin" class="nav-link" data-tab="admin" id="adminTabLink" style="display: none;">Admin</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn-login" id="btnLogin">Login</button>
+                <button class="btn-signup" id="btnSignup">Sign Up</button>
+            </div>
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <span class="user-name" id="userName"></span>
+                <button class="btn-logout" id="btnLogout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Tab -->
+    <section id="homeSection" class="tab-content active">
+        <div class="hero-section">
+            <div class="hero-badge">PROFESSIONAL DEVELOPMENT SERVICES</div>
+            <h1>Expert Developers.<br>Ready When You Are.</h1>
+            <p>Easy-to-access, communicative developers ready for any job within their respective talents. Perfect for students, researchers, and those eager to learn from our experienced team.</p>
+            <button class="btn-cta" id="ctaGetStarted">Start Your Project</button>
+        </div>
+        
+        <div class="mission-section">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>We believe quality development services should be accessible to everyone. Whether you're a student working on your first project, a researcher needing technical expertise, or someone eager to learn from experienced developers, DevWork connects you with talented professionals who are ready to help.</p>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>For Students</h3>
+                <p>Get expert help on your academic projects, learn best practices, and receive mentorship from experienced developers who understand your educational journey.</p>
+            </div>
+            <div class="feature-card">
+                <h3>For Researchers</h3>
+                <p>Access specialized technical talent for your research projects. Our developers bring expertise in data analysis, visualization, and custom software solutions.</p>
+            </div>
+            <div class="feature-card">
+                <h3>For Learners</h3>
+                <p>Receive personalized tutoring and guidance from our team. Learn programming, web development, game design, and more through hands-on collaboration.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Apply as Dev Tab -->
+    <section id="applySection" class="tab-content">
+        <div class="container">
+            <div class="apply-header">
+                <h1>Join Our Team</h1>
+                <p class="section-subtitle">We're always looking for talented developers, designers, and educators to join DevWork.</p>
+            </div>
+
+            <div class="application-form-wrapper">
+                <form id="developerApplicationForm" class="developer-app-form">
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appFullName">Full Name *</label>
+                                <input type="text" id="appFullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appEmail">Email *</label>
+                                <input type="email" id="appEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appPhone">Phone Number</label>
+                                <input type="tel" id="appPhone">
+                            </div>
+                            <div class="form-group">
+                                <label for="appExperience">Years of Experience *</label>
+                                <input type="number" id="appExperience" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Professional Links</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appLinkedIn">LinkedIn Profile</label>
+                                <input type="url" id="appLinkedIn" placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            <div class="form-group">
+                                <label for="appGitHub">GitHub Profile</label>
+                                <input type="url" id="appGitHub" placeholder="https://github.com/yourusername">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appPortfolio">Portfolio Website</label>
+                                <input type="url" id="appPortfolio" placeholder="https://yourportfolio.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="appFacebook">Facebook Profile (Optional)</label>
+                                <input type="url" id="appFacebook" placeholder="https://facebook.com/yourprofile">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Specialties & Skills *</h3>
+                        <p class="form-help">Select all areas where you have expertise (minimum 1 required)</p>
+                        <div class="specialty-grid">
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Web Development">
+                                <span>Web Development</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Mobile Development">
+                                <span>Mobile Development</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Game Development">
+                                <span>Game Development</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="UI/UX Design">
+                                <span>UI/UX Design</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Frontend Development">
+                                <span>Frontend Development</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Backend Development">
+                                <span>Backend Development</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Full Stack Development">
+                                <span>Full Stack Development</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Data Science">
+                                <span>Data Science</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Machine Learning/AI">
+                                <span>Machine Learning/AI</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="DevOps">
+                                <span>DevOps</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Database Administration">
+                                <span>Database Administration</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Teaching/Tutoring">
+                                <span>Teaching/Tutoring</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Robotics/IoT">
+                                <span>Robotics/IoT</span>
+                            </label>
+                            <label class="specialty-checkbox">
+                                <input type="checkbox" name="specialty" value="Multimedia Editor">
+                                <span>Multimedia Editor</span>
+                            </label>
+                        </div>
+                        <div id="specialtyError" class="error-message" style="display: none;">Please select at least one specialty</div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Work Preferences</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appAvailability">Availability *</label>
+                                <select id="appAvailability" required>
+                                    <option value="">Select availability</option>
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Contract">Contract/Freelance</option>
+                                    <option value="Flexible">Flexible</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="appWorkType">Preferred Work Type *</label>
+                                <select id="appWorkType" required>
+                                    <option value="">Select work type</option>
+                                    <option value="Remote">Remote</option>
+                                    <option value="On-site">On-site</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appHourlyRate">Hourly Rate (USD)</label>
+                                <input type="number" id="appHourlyRate" min="0" step="0.01" placeholder="Optional">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Resume & Cover Letter</h3>
+                        <div class="form-group">
+                            <label for="appResume">Upload Resume/CV * (PDF, DOC, DOCX - Max 5MB)</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="appResume" accept=".pdf,.doc,.docx" required>
+                                <div class="file-upload-display">
+                                    <span class="file-name">No file chosen</span>
+                                    <button type="button" class="btn-browse">Browse Files</button>
+                                </div>
+                            </div>
+                            <div id="resumeError" class="error-message" style="display: none;"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="appCoverLetter">Cover Letter / Why DevWork?</label>
+                            <textarea id="appCoverLetter" rows="6" placeholder="Tell us why you want to join DevWork and what makes you a great fit for our team..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit-app">Submit Application</button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="applicationSuccess" class="application-success" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h2>Application Submitted!</h2>
+                    <p>Thank you for applying to join DevWork. We've received your application and will review it shortly.</p>
+                    <p>We'll contact you at <strong id="confirmEmail"></strong> within 3-5 business days.</p>
+                    <button class="btn-cta" onclick="location.reload()">Submit Another Application</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Devs Tab -->
+    <section id="devsSection" class="tab-content">
+        <div class="container">
+            <h1>Meet Our Team</h1>
+            <p class="section-subtitle">Experienced developers, designers, and educators ready to bring your vision to life.</p>
+            <div class="devs-grid" id="devsGrid">
+                <div class="dev-card">
+                    <img src="../assets/img/imgProfile.jpg" alt="Karl Floresca">
+                    <h3>Karl Anthony T. Floresca</h3>
+                    <p class="dev-role">Lead Developer & Educator</p>
+                    <p class="dev-bio">Full-stack developer specializing in web applications, game development, and UI/UX design. Passionate about teaching and mentoring aspiring developers.</p>
+                    <div class="dev-skills">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Unity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Profile Tab -->
+    <section id="profileSection" class="tab-content">
+        <div class="container">
+            <h1>My Developer Profile</h1>
+            <p class="section-subtitle">View your information and manage assigned work</p>
+
+            <div id="profileNotDeveloper" style="display: none;">
+                <div class="info-message">
+                    <p>You need to be an approved developer to access this page.</p>
+                    <p>Apply to become a developer in the "Apply as Dev" tab.</p>
+                </div>
+            </div>
+
+            <!-- Profile Navigation Tabs -->
+            <div class="profile-tabs" id="profileTabs">
+                <button class="profile-tab-btn active" data-profile-tab="info">Info</button>
+                <button class="profile-tab-btn" data-profile-tab="work">Work</button>
+            </div>
+
+            <!-- Info Section (Read-only application data) -->
+            <div id="profileInfoSection" class="profile-content active">
+                <div class="developer-app-form" style="padding: 3rem;">
+                    <div id="profileInfoDisplay">
+                        <!-- Info will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work Section (Assigned commissions) -->
+            <div id="profileWorkSection" class="profile-content">
+                <div class="work-container">
+                    <div class="work-header">
+                        <h2>Assigned Projects</h2>
+                        <p class="work-subtitle">Manage your active and completed commissions</p>
+                    </div>
+                    <div id="assignedWorkList">
+                        <!-- Work list will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard Tab -->
+    <section id="adminSection" class="tab-content">
+        <div class="container">
+            <div class="admin-header">
+                <h1>Admin Dashboard</h1>
+                <p class="section-subtitle">Manage developer applications and team members</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="statPending">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statApproved">0</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statRejected">0</div>
+                    <div class="stat-label">Rejected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+            </div>
+
+            <div class="admin-filters">
+                <select id="filterStatus" class="admin-filter">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="interviewing">Interviewing</option>
+                </select>
+                <select id="filterSpecialty" class="admin-filter">
+                    <option value="">All Specialties</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile Development">Mobile Development</option>
+                    <option value="Game Development">Game Development</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="Frontend Development">Frontend Development</option>
+                    <option value="Backend Development">Backend Development</option>
+                    <option value="Full Stack Development">Full Stack Development</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Machine Learning/AI">Machine Learning/AI</option>
+                    <option value="DevOps">DevOps</option>
+                    <option value="Database Administration">Database Administration</option>
+                    <option value="Teaching/Tutoring">Teaching/Tutoring</option>
+                    <option value="Robotics/IoT">Robotics/IoT</option>
+                    <option value="Multimedia Editor">Multimedia Editor</option>
+                </select>
+                <input type="text" id="searchApplicants" class="admin-filter" placeholder="Search by name or email...">
+                <button class="btn-refresh" id="btnRefreshApplications">Refresh</button>
+            </div>
+
+            <div class="applications-table-wrapper">
+                <table class="applications-table" id="applicationsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Specialties</th>
+                            <th>Experience</th>
+                            <th>Status</th>
+                            <th>Applied</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTableBody">
+                        <tr>
+                            <td colspan="7" class="loading-row">Loading applications...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Detail Modal -->
+    <div class="modal" id="applicationDetailModal">
+        <div class="modal-content modal-large">
+            <span class="close" id="closeApplicationDetail">&times;</span>
+            <h2>Application Details</h2>
+            <div id="applicationDetailContent" class="application-detail">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Commissions Tab -->
+    <section id="commissionsSection" class="tab-content">
+        <div class="container">
+            <div class="commissions-header">
+                <h1>Your Projects</h1>
+                <button class="btn-new-commission" id="btnNewCommission">+ New Project</button>
+            </div>
+            
+            <div class="auth-required" id="authRequired">
+                <p>Please login to view and start your projects</p>
+                <button class="btn-login-prompt" id="btnLoginPrompt">Login</button>
+            </div>
+
+            <div class="commissions-list" id="commissionsList" style="display: none;">
+                <!-- Projects will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" id="closeLogin">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close" id="closeSignup">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+                <input type="text" id="signupUsername" placeholder="Username" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="text" id="signupFullName" placeholder="Full Name" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                <button type="submit" class="btn-submit">Sign Up</button>
+            </form>
+            <p class="modal-footer">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+        </div>
+    </div>
+
+    <!-- New Commission Modal -->
+    <div class="modal" id="commissionModal">
+        <div class="modal-content modal-large">
+            <span class="close" id="closeCommission">&times;</span>
+            <h2>Start Your Project</h2>
+            <form id="commissionForm">
+                <input type="text" id="commissionTitle" placeholder="Project Title" required>
+                <select id="commissionType" required>
+                    <option value="">Select Service Type</option>
+                    <option value="website">Website Development</option>
+                    <option value="webapp">Web Application</option>
+                    <option value="mobile">Mobile App Development</option>
+                    <option value="game">Game Development</option>
+                    <option value="design">UI/UX Design</option>
+                    <option value="tutoring">Tutoring / Mentorship</option>
+                    <option value="research">Research Assistance</option>
+                    <option value="other">Other</option>
+                </select>
+                <textarea id="commissionDescription" placeholder="Describe your project or learning goals" rows="5" required></textarea>
+                <input type="number" id="commissionBudget" placeholder="Budget (USD, optional)" min="0">
+                <input type="date" id="commissionDeadline" placeholder="Target completion date">
+                <input type="text" id="commissionTechnologies" placeholder="Technologies or topics (comma separated)">
+                <textarea id="commissionNotes" placeholder="Any specific requirements or questions?" rows="3"></textarea>
+                <button type="submit" class="btn-submit">Submit Project Request</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 DevWork. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../javascript/database.js"></script>
+    <script src="../javascript/commission.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+@font-face {
+    font-family: 'pixelFont';
+    src: url('../assets/fonts/Minecraft.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Modal Styles */
+.asteroid-game-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    overflow-y: auto;
+    animation: fadeIn 0.3s ease;
+}
+
+.asteroid-game-modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.game-container {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 900px;
+    width: 100%;
+    margin: auto;
+    position: relative;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.game-header h1 {
+    font-family: 'pixelFont', 'Poppins', sans-serif;
+    font-size: 2.5rem;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    margin-bottom: 1rem;
+    letter-spacing: 3px;
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1;
+}
+
+.modal-close-button:hover {
+    background: rgba(0, 255, 204, 0.2);
+    transform: rotate(90deg);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+}
+
+.score-board {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    font-family: 'pixelFont', 'Poppins', sans-serif;
+    font-size: 1.2rem;
+}
+
+.score, .high-score {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 0.5rem 1.5rem;
+    border-radius: 10px;
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.score span, .high-score span {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.game-area {
+    position: relative;
+    border: 3px solid #00ffcc;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.5), inset 0 0 20px rgba(0, 255, 204, 0.1);
+    background: #000000;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #000000 100%);
+    cursor: crosshair;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.overlay-content {
+    text-align: center;
+    color: white;
+    padding: 2rem;
+    background: rgba(26, 26, 46, 0.9);
+    border: 3px solid #00ffcc;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.5);
+    max-width: 400px;
+}
+
+.overlay-content h2 {
+    font-family: 'pixelFont', 'Poppins', sans-serif;
+    font-size: 2rem;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc;
+    margin-bottom: 1rem;
+    letter-spacing: 3px;
+}
+
+.overlay-content p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.game-button {
+    font-family: 'pixelFont', 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    padding: 0.8rem 2rem;
+    margin-top: 1.5rem;
+    background: linear-gradient(135deg, #00ffcc 0%, #00cc99 100%);
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 255, 204, 0.4);
+}
+
+.game-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 255, 204, 0.6);
+    background: linear-gradient(135deg, #00cc99 0%, #00ffcc 100%);
+}
+
+.game-button:active {
+    transform: scale(0.98);
+}
+
+.game-instructions {
+    margin-top: 2rem;
+    text-align: center;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    border: 2px solid #00ffcc;
+    max-width: 600px;
+}
+
+.game-instructions p {
+    margin: 0.5rem 0;
+    color: #ffffff;
+}
+
+.game-instructions strong {
+    color: #00ffcc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 1rem;
+        padding-top: 80px;
+    }
+
+    .modal-close-button {
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+
+    .game-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .score-board {
+        flex-direction: column;
+        gap: 1rem;
+        font-size: 1rem;
+    }
+
+    .game-area {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+
+    .overlay-content {
+        max-width: 90%;
+        padding: 1.5rem;
+    }
+
+    .overlay-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .overlay-content p {
+        font-size: 0.9rem;
+    }
+
+    .game-button {
+        font-size: 1rem;
+        padding: 0.6rem 1.5rem;
+    }
+
+    .game-instructions {
+        font-size: 0.9rem;
+        padding: 0.8rem 1rem;
+    }
+}
+
+@media (max-width: 440px) {
+    .game-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .score, .high-score {
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+    }
+
+    .overlay-content h2 {
+        font-size: 1.2rem;
+    }
+
+    .overlay-content p {
+        font-size: 0.8rem;
+    }
+
+    .game-button {
+        font-size: 0.9rem;
+        padding: 0.5rem 1.2rem;
+    }
+}
+

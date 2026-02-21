@@ -1,0 +1,324 @@
+/* Base Styles */
+* {
+    padding: 0;
+    margin: 0;
+    font-family: 'pixelFont', 'Poppins', sans-serif;
+    letter-spacing: 3px; 
+    scroll-behavior: smooth;
+}
+
+@font-face {
+    font-family: 'pixelFont';
+    src: url('../assets/fonts/Minecraft.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+html {
+    background-color: #ffffff;
+}
+
+h2 {
+    font-weight: 600;
+}
+
+li {
+    padding-left: 4rem;
+    gap: 1rem;
+}
+
+li img {
+    image-rendering: pixelated; 
+    image-rendering: crisp-edges; 
+    image-rendering: -moz-crisp-edges;
+}
+
+a {
+    text-decoration: none;
+    font-size: 1rem;
+    color: rgb(255, 255, 255);
+}
+
+/* Navigation Bar */
+.navigationBar {
+    top: 0;
+    margin: 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    width: auto;
+    background-color: #121212;          
+    color: rgb(255, 255, 255);
+    z-index: 100;
+    position: fixed;
+}
+
+.tabs {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 2rem;
+}
+
+/* Footer */
+.copyright {
+    background-color: rgb(49, 49, 49);
+    height: auto;
+    padding: 1.5em;
+    text-align: center;
+    color: white;
+}
+
+/* Divider */
+.divider {
+    width: auto;
+    padding: 2rem;
+    background-color: #161616;
+    color: rgb(151, 151, 255);
+    text-align: center;
+    font-size: 2.5em;
+}
+
+/* Sub Div */
+.subDiv {
+    width: auto;
+    max-width: 25rem;
+    font-size: 1.5em;
+    margin: 2.5rem auto;
+    padding: 0.8rem 1.5rem;
+    color: #00ffcc;
+    text-align: center;
+    text-transform: uppercase;
+    position: relative;
+    background: rgba(0, 50, 40, 0.6);
+    border-bottom: 3px solid #00ffcc;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    letter-spacing: 3px;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: #ffffff;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* Animations */
+@keyframes glitch {
+    0% {
+        text-shadow: 
+            2px 2px #ff0055,
+            -2px -2px #00ffcc;
+    }
+    20% {
+        text-shadow: 
+            4px -2px #ff0055,
+            -4px 2px #00ffcc;
+    }
+    40% {
+        text-shadow: 
+            -2px 2px #ff0055,
+            2px -2px #00ffcc;
+    }
+    60% {
+        text-shadow: 
+            1px -1px #ff0055,
+            -1px 1px #00ffcc;
+    }
+    100% {
+        text-shadow: 
+            2px 2px #ff0055,
+            -2px -2px #00ffcc;
+    }
+}
+
+.subDiv:hover {
+    color: #00d9ff;
+    border-bottom-color: #00d9ff;
+    background: rgba(0, 70, 55, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+section {
+    opacity: 0; 
+    animation: slideIn 1s ease forwards; 
+    animation-delay: var(--animation-delay);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    
+    .navigationBar {
+        flex-direction: column;
+        align-items: flex-start;
+        
+        padding: 20px;
+    }
+    .tabs{
+        gap: 1rem;
+    }
+   
+
+    li {
+        padding-left: 0rem;
+    }
+
+    a {
+        font-size: 0.9rem;
+    }
+
+    .divider {
+        font-size: 2rem;
+        padding: 1.5rem;
+    }
+
+    .subDiv {
+        font-size: 1.5em;
+        width: 90%;
+    }
+
+    .copyright {
+        font-size: 0.9rem;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 440px) {
+    .navigationBar {
+        width: auto;
+        padding: 12px 20px; /* Adjusted padding for a balanced look */
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+    }
+
+    .tabs {
+        display: none;
+        flex-direction: column;
+        gap: 1rem; /* Moderate spacing between items */
+        width: 65%; /* Slightly wider for mid-size screens */
+        height: 100vh;
+        background-color: #121212;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        padding: 1.2rem; /* Comfortable padding */
+        box-shadow: 4px 0 8px rgba(0, 0, 0, 0.2);
+        transition: left 0.3s ease-in-out;
+        z-index: 200;
+    }
+
+    .tabs li {
+        padding-left: 10px;
+        font-size: 1rem; /* Comfortable font size */
+    }
+
+    .tabs.active {
+        display: flex;
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: fixed;
+        top: 10px; 
+        right: 20px;
+        font-size: 1.5rem; /* Moderate size for visibility */
+        color: #ffffff;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 300;
+    }
+
+    .divider {
+        
+        font-size: 1.8rem; /* Adjusted font size for visibility */
+        padding: 1.8rem;
+    }
+
+    .subDiv {
+        font-size: 1.2em; /* Font size for clear text visibility */
+        padding: 0.8rem;
+        margin: 1.5rem auto;
+    }
+
+    .copyright {
+        font-size: 0.8rem;
+        padding: 1rem;
+    }
+}
+
+
+@media (max-width: 320px) {
+    .navigationBar {
+        width: auto;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    .tabs {
+        display: none;
+        flex-direction: column;
+        gap: 0.8rem; /* Reduced gap for smaller screens */
+        width: 70%; /* Adjusted width to fit better on small screens */
+        height: 100vh;
+        background-color: #121212;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        padding: 1rem;
+        box-shadow: 4px 0 6px rgba(0, 0, 0, 0.1);
+        transition: left 0.3s ease-in-out;
+        z-index: 200;
+    }
+
+    .tabs li {
+        left: 8px; /* Adjusted for better positioning */
+    }
+
+    .tabs.active {
+        display: flex;
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: fixed;
+        top: 8px; /* Adjusted for better positioning */
+        right: 30px; /* Adjusted for better positioning */
+        font-size: 1.4rem; /* Slightly smaller font */
+        color: #ffffff;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 300;
+    }
+
+    .divider {
+        font-size: 1.6rem; /* Slightly smaller font for the divider */
+    }
+
+    .subDiv {
+        font-size: 1.1em; /* Slightly smaller font */
+        padding: 0.6rem; /* Reduced padding */
+    }
+
+    .copyright {
+        font-size: 0.7rem; /* Smaller font for copyright */
+    }
+
+    
+}
+

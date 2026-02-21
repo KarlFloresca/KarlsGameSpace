@@ -1,0 +1,142 @@
+/* Default (Larger Screens) */
+.Experience {
+  position: relative;
+  margin-top: 2rem;
+  width: 100%;
+  height: auto; /* Flexible height */
+  overflow: hidden;
+}
+
+.experienceList {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  height: 100%;
+  white-space: nowrap;
+  align-items: flex-start;
+}
+
+.experienceList::-webkit-scrollbar {
+  display: none;
+}
+
+.experienceList div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #74b7ff5f;
+  padding: 30px;
+  min-width: 40rem;
+  height: 25rem;
+  border-radius: 30px;
+  border: 3px solid rgb(48, 130, 193);
+}
+
+.experienceList img,
+.experienceList video {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.experienceList p {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ffffff;
+  max-width: 550px;
+  text-align: center;
+  line-height: 1.5;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+.controls {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+#controlButton {
+  font-size: larger;
+  padding: 10px 35px;
+  cursor: pointer;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+#controlButton:hover {
+  background-color: #0056b3;
+}
+
+/* Small Screens (430px and below) */
+@media screen and (max-width: 430px) {
+  .experienceList {
+    gap: 10px;
+    height: 100%;
+  }
+
+  .experienceList div {
+    min-width: 100%;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .experienceList img,
+  .experienceList video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .experienceList p {
+    font-size: 14px;
+    max-width: 100%;
+    text-align: left;
+    word-wrap: break-word;
+  }
+
+  #controlButton {
+    font-size: 14px;
+    padding: 8px 25px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .controls {
+    top: 10px;
+    transform: translateX(-50%);
+  }
+}
+
+/* Tablet Screens (768px and below) */
+@media screen and (max-width: 768px) {
+  .experienceList {
+    gap: 15px;
+  }
+
+  .experienceList div {
+    min-width: 70%;
+    padding: 20px;
+    height: auto;
+  }
+
+  .experienceList img,
+  .experienceList video {
+    height: 250px;
+  }
+
+  .experienceList p {
+    font-size: 16px;
+    max-width: 100%;
+  }
+}

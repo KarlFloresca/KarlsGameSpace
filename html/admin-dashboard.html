@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Karl's Portfolio</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Access Code Modal -->
+    <div class="access-modal" id="accessModal">
+        <div class="access-content">
+            <h2>Admin Access</h2>
+            <p>Enter access code to continue</p>
+            <input type="password" id="accessCode" placeholder="Enter code..." autocomplete="off">
+            <button id="submitCode">Submit</button>
+            <p class="error-message" id="errorMessage"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Admin Panel</h2>
+                <p>Karl's Portfolio</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <i class="fas fa-home"></i> Overview
+                </a>
+                <a href="#projects" class="nav-item" data-section="projects">
+                    <i class="fas fa-folder"></i> Projects
+                </a>
+                <a href="#requests" class="nav-item" data-section="requests">
+                    <i class="fas fa-envelope"></i> Requests
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1 id="sectionTitle">Dashboard Overview</h1>
+                <div class="user-info">
+                    <span>Welcome, Karl</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section class="content-section active" id="overview-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-folder stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 id="totalProjects">0</h3>
+                            <p>Total Projects</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-envelope stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 id="totalRequests">0</h3>
+                            <p>Total Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 id="pendingRequests">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 id="featuredProjects">0</h3>
+                            <p>Featured Projects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list" id="activityList">
+                            <p class="no-data">No recent activity</p>
+                        </div>
+                    </div>
+
+                    <div class="calendar-widget">
+                        <h2>Approved Requests Calendar</h2>
+                        <div class="calendar-header">
+                            <button class="calendar-nav" id="prevMonth">&lt;</button>
+                            <h3 id="currentMonth">January 2024</h3>
+                            <button class="calendar-nav" id="nextMonth">&gt;</button>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid">
+                        </div>
+                        <div class="calendar-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot responded"></span>
+                                <span>Approved/Responded</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot deadline"></span>
+                                <span>Has Deadline</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="content-section" id="projects-section">
+                <div class="section-header">
+                    <h2>Manage Projects</h2>
+                    <button class="btn-primary" id="addProjectBtn">
+                        <i class="fas fa-plus"></i> Add Project
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Featured</th>
+                                <th>Technologies</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody">
+                            <tr>
+                                <td colspan="7" class="no-data">No projects found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Requests Section -->
+            <section class="content-section" id="requests-section">
+                <div class="section-header">
+                    <h2>Manage Requests</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="under-negotiation">Under Negotiation</button>
+                        <button class="filter-btn" data-filter="approved">Approved</button>
+                        <button class="filter-btn" data-filter="rejected">Rejected</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Deadline</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <tr>
+                                <td colspan="10" class="no-data">No requests found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="content-section" id="settings-section">
+                <h2>Settings</h2>
+                <div class="settings-card">
+                    <h3>Access Code</h3>
+                    <p>Change your admin access code</p>
+                    <div class="form-group">
+                        <label>Current Code</label>
+                        <input type="password" id="currentCode" placeholder="Enter current code">
+                    </div>
+                    <div class="form-group">
+                        <label>New Code</label>
+                        <input type="password" id="newCode" placeholder="Enter new code">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Code</label>
+                        <input type="password" id="confirmCode" placeholder="Confirm new code">
+                    </div>
+                    <button class="btn-primary" id="changeCodeBtn">Update Code</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="projectModalTitle">Add Project</h2>
+                <button class="close-btn" id="closeProjectModal">&times;</button>
+            </div>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="projectTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="projectDescription" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Project Image</label>
+                    <div class="image-upload-container">
+                        <div class="image-preview" id="imagePreview">
+                            <i class="fas fa-image"></i>
+                            <p>No image selected</p>
+                        </div>
+                        <div class="upload-options">
+                            <input type="file" id="projectImageFile" accept="image/*" style="display: none;">
+                            <button type="button" class="btn-upload" onclick="document.getElementById('projectImageFile').click()">
+                                <i class="fas fa-upload"></i> Upload Image
+                            </button>
+                            <span class="upload-or">or</span>
+                            <input type="text" id="projectImage" placeholder="Enter image URL">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Project URL</label>
+                    <input type="url" id="projectUrl">
+                </div>
+                <div class="form-group">
+                    <label>Technologies</label>
+                    <input type="text" id="projectTech" placeholder="e.g., HTML, CSS, JavaScript">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="projectStatus">
+                            <option value="completed">Completed</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="planned">Planned</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="projectFeatured">
+                            Featured Project
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelProjectBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Request Details Modal -->
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Request Details</h2>
+                <button class="close-btn" id="closeRequestModal">&times;</button>
+            </div>
+            <div class="request-details" id="requestDetails">
+                <!-- Details will be populated by JavaScript -->
+            </div>
+            <div class="modal-actions">
+                <select id="requestStatusUpdate">
+                    <option value="pending">Pending</option>
+                    <option value="under-negotiation">Under Negotiation</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+                <button class="btn-primary" id="updateRequestBtn" onclick="updateRequestStatus()">Update Status</button>
+                <button class="btn-danger" id="deleteRequestBtn" onclick="deleteRequestFromModal()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script src="../javascript/database.js"></script>
+    <script src="../javascript/email-service.js"></script>
+    <script src="../javascript/admin-dashboard.js"></script>
+</body>
+</html>

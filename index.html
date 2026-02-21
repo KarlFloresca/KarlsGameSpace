@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/experience.css">
+    <link rel="stylesheet" href="./css/projects.css">
+    <link rel="stylesheet" href="./css/chatbot.css">
+    <style>
+        /* Highlights Section */
+        .highlights-section {
+            background-image: url(./assets/img/newBG.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            padding: 50px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .highlight-card {
+            background: #2a5a3a;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #3d7a4d;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            height: 280px;
+            width: 380px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        @keyframes hologramFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+            75% { opacity: 0.98; }
+        }
+
+        .highlight-card::before {
+            display: none;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: #3d7a4d;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(135deg, #3a7050 0%, #2d5a3d 50%, #1a3d2b 100%);
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateY(-15px) scale(1.05); }
+            50% { transform: translateY(-15px) scale(1.08); }
+        }
+
+        .highlight-image {
+            width: 100%;
+            min-width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .highlight-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: all 0.4s ease;
+        }
+
+        .highlight-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .highlight-card:hover .highlight-image {
+            width: 50%;
+            min-width: 50%;
+        }
+
+        .highlight-card:hover .highlight-content {
+            width: 50%;
+            padding: 20px 25px;
+            opacity: 1;
+        }
+
+        .highlight-content {
+            position: absolute;
+            right: 0;
+            width: 0;
+            height: 100%;
+            padding: 0;
+            background: linear-gradient(135deg, #2a5a3a 0%, #1a3d2b 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            z-index: 3;
+            opacity: 0;
+            text-align: left;
+        }
+
+        .highlight-card h3 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            text-shadow: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .highlight-card p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+            text-shadow: none;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Overlay Modal */
+        .school-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .school-overlay.active {
+            display: flex;
+        }
+
+        .overlay-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #333;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .overlay-close:hover {
+            background: #555;
+            transform: rotate(90deg);
+        }
+
+        .overlay-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+            max-width: 1100px;
+            width: 90%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: row;
+            position: relative;
+        }
+
+        .overlay-image {
+            width: 45%;
+            min-width: 45%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d0d0d;
+            border-right: 1px solid #333;
+            position: relative;
+        }
+
+        .overlay-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .overlay-content {
+            flex: 1;
+            padding: 50px 40px;
+            position: relative;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #1a1a1a;
+        }
+
+        .overlay-content h2 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-align: left;
+        }
+
+        .overlay-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* Social Media Icons */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 24px;
+            color: white;
+        }
+
+        .social-icon.linkedin {
+            background: #0077b5;
+        }
+
+        .social-icon.facebook {
+            background: #1877f2;
+        }
+
+        .social-icon.github {
+            background: #333;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon.linkedin:hover {
+            background: #005885;
+        }
+
+        .social-icon.facebook:hover {
+            background: #145dbf;
+        }
+
+        .social-icon.github:hover {
+            background: #1a1a1a;
+        }
+
+        /* Recent Projects Section - Match "Some of my Projects" design */
+        .current-projects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 70px;
+            justify-content: center;
+            padding: 50px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .current-projects .project-card {
+            position: relative;
+            width: 380px;
+            height: 280px;
+            background-color: #74b7ff5f;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.429);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .current-projects .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .current-projects .project-card .project-overlay {
+            position: absolute;
+            height: 80%;
+            width: 100%;
+            font-size: 18px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 50px 50px;
+            border-radius: 5px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .current-projects .project-card .project-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #00ffcc;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .current-projects .project-card .click-me {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            color: rgb(200, 214, 255);
+            font-size: 25px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .current-projects .project-card:hover .click-me {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .current-projects .project-card:hover .project-overlay {
+            display: flex;
+            animation: slideIn .5s ease-in-out;
+        }
+
+        .current-projects .project-card:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.7);
+            background-color: #64a4ff;
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .no-projects {
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+            text-align: center;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(0, 150, 80, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .highlights-grid {
+                grid-template-columns: 1fr;
+                padding: 30px 15px;
+            }
+
+            .highlight-card {
+                flex-direction: column;
+                min-height: auto;
+                max-height: none;
+            }
+
+            .highlight-image {
+                width: 100%;
+                min-width: 100%;
+                height: 200px;
+                border-right: none;
+                border-bottom: 2px solid #3d7a4d;
+            }
+
+            .highlight-card p {
+                -webkit-line-clamp: unset;
+                overflow: visible;
+            }
+
+            .overlay-card {
+                width: 95%;
+                flex-direction: column;
+                max-height: 90vh;
+            }
+
+            .overlay-image {
+                width: 100%;
+                min-width: 100%;
+                height: 300px;
+                border-right: none;
+                border-bottom: 1px solid #333;
+            }
+
+            .overlay-content {
+                padding: 30px 25px;
+            }
+
+            .overlay-content h2 {
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .overlay-content p {
+                font-size: 1rem;
+                text-align: justify;
+            }
+
+            .overlay-close {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.8rem;
+            }
+
+            .no-projects {
+                font-size: 1.2rem;
+            }
+        }
+
+    /* Request Modal Styles */
+    .nav-request-btn {
+        background: transparent;
+        border: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .nav-request-btn:hover {
+        color: #ffffff;
+    }
+
+    .request-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 10000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .request-modal.active {
+        display: flex;
+    }
+
+    .request-modal-content {
+        background: #000000;
+        border-radius: 10px;
+        padding: 40px;
+        max-width: 700px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        border: 2px solid #333333;
+    }
+
+    .request-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #1a1a1a;
+        border: 2px solid #333333;
+        color: white;
+        font-size: 2rem;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    .request-close:hover {
+        background: #333333;
+        border-color: #555555;
+        transform: rotate(90deg);
+    }
+
+    .request-modal-content h2 {
+        color: #ffffff;
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .modal-subtitle {
+        color: #cccccc;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+
+    .request-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-row-dual {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        color: #ffffff;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 12px 15px;
+        background: #1a1a1a;
+        border: 2px solid #333333;
+        border-radius: 8px;
+        color: white;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #555555;
+        background: #222222;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .form-group select {
+        cursor: pointer;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-cancel {
+        background: #1a1a1a;
+        border: 2px solid #555555;
+        color: #ffffff;
+    }
+
+    .btn-cancel:hover {
+        background: #333333;
+        border-color: #666666;
+    }
+
+    .btn-submit {
+        background: #ffffff;
+        color: #000000;
+        border: 2px solid #ffffff;
+    }
+
+    .btn-submit:hover {
+        background: #000000;
+        color: #ffffff;
+        border-color: #ffffff;
+    }
+
+    .success-message {
+        text-align: center;
+        padding: 40px;
+    }
+
+    .success-message i {
+        font-size: 4rem;
+        color: #ffffff;
+        margin-bottom: 20px;
+    }
+
+    .success-message h3 {
+        color: #ffffff;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .success-message p {
+        color: #cccccc;
+        font-size: 1rem;
+        margin-bottom: 10px;
+        line-height: 1.6;
+    }
+
+    .success-message p:last-child {
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+        .form-row-dual {
+            grid-template-columns: 1fr;
+        }
+
+        .request-modal-content {
+            padding: 30px 20px;
+        }
+
+        .request-modal-content h2 {
+            font-size: 1.5rem;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .btn-cancel,
+        .btn-submit {
+            width: 100%;
+        }
+    }
+    </style>
+
+    <audio src="./assets/sfx/homeBGM.mp3" id="bgm" autoplay loop></audio>
+    
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <title>FlorescaKarl</title>
+</head>
+<body>
+    <nav class="navigationBar">
+        <h2>Welcome to my Game<span class="colored">Space</span></h2>
+            <button class="menu-toggle" aria-label="Toggle navigation menu">
+                ☰
+            </button> 
+        <ul class="tabs">
+            <li>
+                <img src="assets/icons/iconHome.png" alt="" class="im">
+                <a href="./index.html">Home</a>
+            </li>
+            <li>
+                <img src="assets/icons/iconExp.png" alt="">
+                <a href="#experience">Experiences</a>
+            </li> 
+            <li>
+                <img src="assets/icons/iconFamily.png" alt="">
+                <a href="#projects">Projects</a>
+            </li> 
+            <li> 
+                <img src="assets/icons/iconProject.png" alt="">
+                <a href="#Skills">Skills</a>
+            </li>
+            <li>
+                <img src="assets/icons/iconGallery.png" alt="">
+                <a href="./html/Gallery.html">Gallery </a>
+            </li>
+            <li>
+                <img src="assets/icons/iconContact.png" alt="">
+                <button class="nav-request-btn" id="openRequestModal">Request/Commission</button>
+            </li>
+        </ul>
+    </nav>
+
+  
+   
+
+    <div class="About" id="About">
+        <img src="./assets/icons/iconUFO.png" alt="" class="ufo" id="ufo1" onclick="crashUFO(this)">
+        <img src="./assets/icons/iconUFOg.png" alt="" class="ufo" id="ufo2" onclick="crashUFO(this)">
+        <img src="./assets/icons/iconUFOr.png" alt="" class="ufo" id="ufo3" onclick="crashUFO(this)">
+      
+        <div class="Profile">
+           <img src="./assets/img/imgProfile.jpg" alt="" class="picture">
+            <h3>Suspect, nag it pero dyslexic</h3>
+            <p>Karl Anthony T. Floresca</p>
+            <p>studying BSIT in Camarines Norte State Collage </p>
+            
+            <!-- Social Media Icons -->
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/floresca-karl-anthony-t-bsit-1b-b438a6309/" target="_blank" class="social-icon linkedin" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.facebook.com/karl.floresca.90/" target="_blank" class="social-icon facebook" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://github.com/KarlFloresca" target="_blank" class="social-icon github" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+        <div class="Aboutdescription">
+       
+            
+        </div>
+        <button class="btnChangeDes">
+            <img src="./assets/img/imgButton1.png" alt="">
+        </button>
+        
+    </div>
+    <h1 class="divider"  id="experience">My Experiences</h1>
+    <div class="UnderwaterArea">
+    
+        <div class="Experience">
+            <div class="controls">
+              <button id="controlButton" onclick="toggleScroll()">Pause</button>
+            </div>
+          
+            <div class="experienceList" id="experienceList">
+              <div>
+                <img src="./assets/img/WebProject.png"  alt="Documentation of web project" class="mainImg" />
+                <p>During my first year of college, I collaborated with a small coffee shop to create my very first website</p>
+              </div>
+              <div>
+                <video src="./assets/videos/animation.mp4" autoplay loop></video>
+                <p>Worked with a little animation project in the past</p>
+              </div>
+              <div>
+                <img src="./assets/img/Frameworks.png" alt="" />
+                <p>Outside of school, I’ve been working on learning and immersing myself in different frameworks and libraries for web development</p>
+              </div>
+              <div>
+                <img src="./assets/img/imersion.png" alt="Work immersion documentation" />
+                <p>During my last year of high school, I was deployed for work imersion in my local government unit</p>
+              </div>
+              <div>
+                <img src="./assets/img/Journey.png" alt="">
+                <p>Made my first game during my first year as a BSIT student</p>
+              </div>
+              <div>
+                <img src="./assets/img/FirstPorfolio.png" alt="">
+                <p>Launched my first website during my first year and started freelancing eversince</p>
+              </div>
+            </div>
+          </div>
+          
+        <h1 class="subDiv">My Hobbies</h1>
+        <div class="Hobbies" id="Hobbies">
+           
+            <div class="hobbyContainer" id="hobbyContainer">
+                <img src="" alt="" class="hobbyIcon" id="hobbyIcon">
+                <p class="Hobbydescription" id="Hobbydescription"></p>
+            </div>
+
+            <div class="talents" id="talents">
+                <img src="" alt="" class="talentsIcon" id="talentsIcon">
+                <p class="talentsDescription" id="talentsDescription"></p>
+            </div>
+        </div>
+
+        <div class="bubbleContainer">
+            <img src="./assets/icons/bubble.png" alt="" class="animatedBubble" onclick="popBubble(this)">
+            <img src="./assets/icons/bubble.png" alt="" class="animatedBubble" onclick="popBubble(this)">
+            <img src="./assets/icons/bubble.png" alt="" class="animatedBubble" onclick="popBubble(this)">
+            <img src="./assets/icons/bubble.png" alt="" class="animatedBubble" onclick="popBubble(this)">
+            <img src="./assets/icons/bubble.png" alt="" class="animatedBubble" onclick="popBubble(this)">
+        </div>
+        
+
+        <h1 class="subDiv" id="projects">Some of my Projects</h1>
+        <div class="Projects">
+            <div>
+                <img src="./assets/img/Journey.png" alt="">
+                <a target="_blank" href="https://drive.google.com/drive/folders/1xNh17cJrbGrUVt2EEx1Mi6_AztZXTpj2?usp=drive_link" class="project-link">
+                    Java game I made during first year, the premise was to collect all the missing relics
+                </a>
+                <span class="click-me">Click me</span>
+            </div>
+            <div>
+                <img src="./assets/img/webproject2.png" alt="">
+                <a target="_blank" href="https://drive.google.com/drive/folders/1xNh17cJrbGrUVt2EEx1Mi6_AztZXTpj2?usp=drive_link" class="project-link">
+                    Coffee lounge website made for my first semester project during first year
+                </a>
+                <span class="click-me">Click me</span>
+            </div>
+            <div>
+                <img src="./assets/img/FirstPorfolio.png" alt="">
+                <a  target="_blank" href="https://karlfloresca.github.io/Karl-Portfolio/" class="project-link">
+                    My first ever online website that I used up till now
+                </a>
+                <span class="click-me">Click me</span>
+            </div>
+            <div>
+                <img src="./assets/img/orderSystem.png" alt="">
+                <a target="_blank" href="https://drive.google.com/drive/folders/1xNh17cJrbGrUVt2EEx1Mi6_AztZXTpj2?usp=drive_link" class="project-link">
+                    First project that I made in Visual Basic
+                </a>
+                <span class="click-me">Click me</span>
+            </div>
+            <div>
+                <img src="./assets/img/Bookstore.png" alt="">
+                <a target="_blank" href="https://drive.google.com/drive/folders/1xNh17cJrbGrUVt2EEx1Mi6_AztZXTpj2?usp=drive_link" class="project-link">
+                    This is a prototype that I made for HCI, but I will be using it to make a website
+                </a>
+                <span class="click-me">Click me</span>
+            </div>
+            <div>
+                <img src="./assets/img/NewPorfolio.png" alt="">
+                <a target="_blank" href="https://drive.google.com/drive/folders/1xNh17cJrbGrUVt2EEx1Mi6_AztZXTpj2?usp=drive_link" class="project-link">
+                    The current website you are seeing right now
+                </a>
+                <span class="click-me">Click me</span>
+            </div>
+        </div>
+
+        <h1 class="subDiv">Recent Projects</h1>
+        <div class="current-projects" id="recentProjectsContainer">
+            <p class="no-projects">Loading projects...</p>
+        </div>
+    </div>
+
+    <!-- Teaching Experience Section -->
+    <div class="highlights-section">
+        <h1 class="subDiv">Teaching Experience</h1>
+        <div class="highlights-grid">
+            <div class="highlight-card" data-school="University of Nueva Caceres" data-image="./assets/Codexa/University of nueva caceres.jpg" data-description="First Venture towards other parts of the bicol region teaching coding and robotics to young learners">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/University of nueva caceres.jpg" alt="University of Nueva Caceres">
+                </div>
+                <div class="highlight-content">
+                    <h3>University of Nueva Caceres</h3>
+                    <p>First Venture towards other parts of the bicol region teaching coding and robotics to young learners</p>
+                </div>
+            </div>
+            <div class="highlight-card" data-school="Daet Integrated School" data-image="./assets/Codexa/Daet Integrated School.jpg" data-description="Handled the robotics exibit during this time and taught kids how robots work and function.">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/Daet Integrated School.jpg" alt="Daet Integrated School">
+                </div>
+                <div class="highlight-content">
+                    <h3>Daet Integrated School</h3>
+                    <p>Handled the robotics exibit during this time and taught kids how robots work and function.</p>
+                </div>
+            </div>
+            <div class="highlight-card" data-school="Naga Central School 2" data-image="./assets/Codexa/naga central school 2.jpg" data-description="Second Venture on naga. I've taught the fundementals of block coding and basic circuits to my students">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/naga central school 2.jpg" alt="Naga Central School 2">
+                </div>
+                <div class="highlight-content">
+                    <h3>Naga Central School 2</h3>
+                    <p>Second Venture on naga. I've taught the fundementals of block coding and basic circuits to my students</p>
+                </div>
+            </div>
+            <div class="highlight-card" data-school="Tulay na Lupa National High School" data-image="./assets/Codexa/Tulay na Lupa National Highschool.jpg" data-description="One of the first steps in Highschool. We made them the experience of competing with each other through the basics of obstacle avoidance">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/Tulay na Lupa National Highschool.jpg" alt="Tulay na Lupa National High School">
+                </div>
+                <div class="highlight-content">
+                    <h3>Tulay na Lupa National High School</h3>
+                    <p>One of the first steps in Highschool. We made them the experience of competing with each other through the basics of obstacle avoidance</p>
+                </div>
+            </div>
+            <div class="highlight-card" data-school="Vinzons Pilot Elementary School" data-image="./assets/Codexa/Vinzons Pilot Elementary School.jpg" data-description="Note worthy event here in the province. Our first time handling advance learners and motivated individuals">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/Vinzons Pilot Elementary School.jpg" alt="Vinzons Pilot Elementary School">
+                </div>
+                <div class="highlight-content">
+                    <h3>Vinzons Pilot Elementary School</h3>
+                    <p>Note worthy event here in the province. Our first time handling advance learners and motivated individuals</p>
+                </div>
+            </div>
+            <div class="highlight-card" data-school="Paracale Elementary School" data-image="./assets/Codexa/Paracale Elementary School.jpg" data-description="First ever deployment on site. i handled all electronics and the exibit during this time">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/Paracale Elementary School.jpg" alt="Paracale Elementary School">
+                </div>
+                <div class="highlight-content">
+                    <h3>Paracale Elementary School</h3>
+                    <p>First ever deployment on site. i handled all electronics and the exibit during this time</p>
+                </div>
+            </div>
+            <div class="highlight-card" data-school="Jose Panganiban Elementary School" data-image="./assets/Codexa/Jose panganiban elementary School.jpg" data-description="Teaching young minds the fundamentals of programming and robotics in this wonderful community">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/Jose panganiban elementary School.jpg" alt="Jose Panganiban Elementary School">
+                </div>
+                <div class="highlight-content">
+                    <h3>Jose Panganiban Elementary School</h3>
+                    <p>Teaching young minds the fundamentals of programming and robotics in this wonderful community</p>
+                </div>
+            </div>
+            <div class="highlight-card" data-school="San Felipe Elementary School" data-image="./assets/Codexa/San felipe elementary School.jpg" data-description="Engaging students with hands-on coding activities and inspiring the next generation of tech enthusiasts">
+                <div class="highlight-image">
+                    <img src="./assets/Codexa/San felipe elementary School.jpg" alt="San Felipe Elementary School">
+                </div>
+                <div class="highlight-content">
+                    <h3>San Felipe Elementary School</h3>
+                    <p>Engaging students with hands-on coding activities and inspiring the next generation of tech enthusiasts</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="divider" id="Skills">Languages, Tools And Knowledge</h1>
+    <div class="material">
+            <h1 class="subDiv">Languages</h1>
+            <div class="languages">
+                <ul>
+                    <li>
+                        <img src="./assets/icons/iconJava.png" alt="" class="PLanguageIcon">
+                        <p class="langName">Java</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconJS.png" alt="" class="PLanguageIcon">
+                        <p class="langName">javascript</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconHTML.png" alt="" class="PLanguageIcon">
+                        <p class="langName">html</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconCss.png" alt="" class="PLanguageIcon">
+                        <p class="langName">css</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconCSharp.png" alt="" class="PLanguageIcon">
+                        <p class="langName">c#</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconPy.png" alt="" class="PLanguageIcon">
+                        <p class="langName">python</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconVB.png" alt="" class="PLanguageIcon">
+                        <p class="langName">VB</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconSql.png" alt="" class="PLanguageIcon">
+                        <p class="langName">sql</p>
+                    </li>
+                </ul>
+              
+            </div>
+            <h1 class="subDiv">Tools</h1>
+            <div class="tools">
+                <ul>
+                    <li>
+                        <img src="./assets/icons/iconVS.png" alt="" class="toolIcon">
+                        <p class="toolName">Visual Studio</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconVSCode.png" alt="" class="toolIcon">
+                        <p class="toolName">VS Code</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconUnity.png" alt="" class="toolIcon">
+                        <p class="toolName">Unity</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconFigma.png" alt="" class="toolIcon">
+                        <p class="toolName">Figma</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconKrita.png" alt="" class="toolIcon">
+                        <p class="toolName">Krita</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconAdobe.png" alt="" class="toolIcon">
+                        <p class="toolName">Adobe photoshop</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconFilmora.png" alt="" class="toolIcon">
+                        <p class="toolName">Filmora</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconGitHub.png" alt="" class="toolIcon">
+                        <p class="toolName">GitHub</p>
+                    </li>
+                </ul>
+               
+            </div>
+            <h1 class="subDiv">What i'm learning</h1>
+            <div class="learning">
+                <ul>
+                    <li>
+                        <img src="./assets/icons/iconCP.png" alt="" class="learningIcom">
+                        <p class="learningName">c++</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconSupaBase.png" alt="" class="learningIcom">
+                        <p class="learningName">Supabase</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconDjango.png" alt="" class="learningIcom">
+                        <p class="learningName">Django</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconBlender.png" alt="" class="learningIcom">
+                        <p class="learningName">Blender 3D</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconTailwind.png" alt="" class="learningIcom">
+                        <p class="learningName">Tailwind CSS</p>
+                    </li>
+                    <li>
+                        <img src="./assets/icons/iconShirt.png" alt="" class="learningIcom">
+                        <p class="learningName">Tshirt Designing</p>
+                    </li>
+                </ul>
+            </div>
+    </div>
+
+
+ 
+  
+    <div class="copyright">
+        © 2024 Karl Anthony T. Floresca. All rights reserved.
+      </div>
+
+    <!-- School Overlay Modal -->
+    <div class="school-overlay" id="schoolOverlay">
+        <button class="overlay-close" id="closeOverlay">×</button>
+        <div class="overlay-card">
+            <div class="overlay-image">
+                <img id="overlayImage" src="" alt="">
+            </div>
+            <div class="overlay-content">
+                <h2 id="overlaySchool"></h2>
+                <p id="overlayDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request/Commission Modal -->
+    <div class="request-modal" id="requestModal">
+        <div class="request-modal-content">
+            <button class="request-close" id="closeRequestModal">×</button>
+            <h2>Send a Request or Commission</h2>
+            <p class="modal-subtitle">Let's work together! Fill out the form below and I'll get back to you soon.</p>
+            
+            <form id="requestForm" class="request-form">
+                <div class="form-row-dual">
+                    <div class="form-group">
+                        <label for="requestName">Name *</label>
+                        <input type="text" id="requestName" name="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="requestEmail">Email *</label>
+                        <input type="email" id="requestEmail" name="email" required placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="requestSubject">Subject *</label>
+                    <input type="text" id="requestSubject" name="subject" required placeholder="What's this about?">
+                </div>
+
+                <div class="form-row-dual">
+                    <div class="form-group">
+                        <label for="requestType">Request Type *</label>
+                        <select id="requestType" name="type" required>
+                            <option value="">Select type...</option>
+                            <option value="commission">Commission</option>
+                            <option value="inquiry">General Inquiry</option>
+                            <option value="collaboration">Collaboration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestPriority">Priority</label>
+                        <select id="requestPriority" name="priority">
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-dual">
+                    <div class="form-group">
+                        <label for="requestDeadline">Deadline (Optional)</label>
+                        <input type="date" id="requestDeadline" name="deadline" placeholder="Select deadline">
+                    </div>
+                    <div class="form-group">
+                        <label for="requestPrice">Offered Price (Optional)</label>
+                        <input type="number" id="requestPrice" name="price" min="0" step="0.01" placeholder="Enter amount">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="requestMessage">Message *</label>
+                    <textarea id="requestMessage" name="message" rows="6" required placeholder="Tell me about your project or inquiry..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelRequestBtn">Cancel</button>
+                    <button type="submit" class="btn-submit">Send Request</button>
+                </div>
+            </form>
+
+            <div class="success-message" id="successMessage" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                <h3>Request Sent Successfully!</h3>
+                <p>Thank you for reaching out! I will contact you via email regarding your request.</p>
+                <p>Your request is currently under review for approval or negotiations.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" id="chatbotToggle" title="Chat with Karl's Assistant">
+            <img src="./assets/icons/bot.png" alt="Chat">
+        </button>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <div>
+                    <h3>Karl's Assistant</h3>
+                    <p>Ask me anything!</p>
+                </div>
+                <button class="chatbot-close" id="chatbotClose">×</button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    <div class="message-avatar">
+                        <img src="./assets/icons/bot.png" alt="Bot">
+                    </div>
+                    <div class="message-bubble">
+                        Hi! I'm Karl's portfolio assistant. Ask me about his experience, skills, projects, or how to contact him!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-suggestions" id="quickSuggestions">
+                <div class="suggestion-chip" data-message="What is your experience?">Experience</div>
+                <div class="suggestion-chip" data-message="What skills do you have?">Skills</div>
+                <div class="suggestion-chip" data-message="Show me your projects">Projects</div>
+                <div class="suggestion-chip" data-message="What are your rates?">Rates</div>
+                <div class="suggestion-chip" data-message="How much do you charge?">Payment</div>
+                <div class="suggestion-chip" data-message="How can I contact you?">Contact</div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="message-avatar">
+                    <img src="./assets/icons/bot.png" alt="Bot">
+                </div>
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message..." />
+                <button id="chatbotSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+<script src="./javascript/database.js"></script>
+<script src="./javascript/chatbot.js"></script>
+<script src="./javascript/experience.js"></script>
+<script src="./javascript/index.js">
+    
+</script>
+<script src="./javascript/bgm.js"></script>
+<script>
+    // Chatbot Initialization
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const quickSuggestions = document.getElementById('quickSuggestions');
+
+        // Toggle chatbot
+        chatbotToggle.addEventListener('click', function() {
+            chatbotWindow.classList.toggle('active');
+            chatbotToggle.classList.toggle('active');
+            if (chatbotWindow.classList.contains('active')) {
+                chatbotInput.focus();
+            }
+        });
+
+        // Close chatbot
+        chatbotClose.addEventListener('click', function() {
+            chatbotWindow.classList.remove('active');
+            chatbotToggle.classList.remove('active');
+        });
+
+        // Send message
+        async function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            chatbotInput.value = '';
+
+            // Show typing indicator
+            typingIndicator.classList.add('active');
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+            // Get bot response
+            try {
+                const response = await Chatbot.getResponse(message);
+                
+                // Hide typing indicator
+                setTimeout(() => {
+                    typingIndicator.classList.remove('active');
+                    
+                    // Handle response (could be string or object with text and scrollTo)
+                    if (typeof response === 'string') {
+                        addMessage(response, 'bot');
+                    } else {
+                        addMessage(response.text, 'bot');
+                        
+                        // Scroll to relevant section if specified
+                        if (response.scrollTo) {
+                            setTimeout(() => {
+                                const targetElement = document.querySelector(response.scrollTo);
+                                if (targetElement) {
+                                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }
+                            }, 500);
+                        }
+                    }
+                }, 1000);
+            } catch (error) {
+                typingIndicator.classList.remove('active');
+                addMessage("Sorry, I'm having trouble right now. Please try again!", 'bot');
+            }
+        }
+
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            
+            if (sender === 'bot') {
+                const img = document.createElement('img');
+                img.src = './assets/icons/bot.png';
+                img.alt = 'Bot';
+                avatar.appendChild(img);
+            } else {
+                avatar.textContent = '👤';
+            }
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.textContent = text;
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(bubble);
+            
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        // Send button click
+        chatbotSend.addEventListener('click', sendMessage);
+
+        // Enter key to send
+        chatbotInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Quick suggestions
+        quickSuggestions.addEventListener('click', function(e) {
+            if (e.target.classList.contains('suggestion-chip')) {
+                const message = e.target.dataset.message;
+                chatbotInput.value = message;
+                sendMessage();
+            }
+        });
+    });
+</script>
+<script>
+    // Admin dashboard shortcut (Ctrl+K)
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'k') {
+            e.preventDefault();
+            window.location.href = './html/admin-dashboard.html';
+        }
+    });
+</script>
+<script>
+    // School card overlay functionality
+    document.addEventListener("DOMContentLoaded", function() {
+        const overlay = document.getElementById('schoolOverlay');
+        const closeButton = document.getElementById('closeOverlay');
+        const cards = document.querySelectorAll('.highlight-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                const school = this.getAttribute('data-school');
+                const image = this.getAttribute('data-image');
+                const description = this.getAttribute('data-description');
+                
+                document.getElementById('overlaySchool').textContent = school;
+                document.getElementById('overlayImage').src = image;
+                document.getElementById('overlayImage').alt = school;
+                document.getElementById('overlayDescription').textContent = description;
+                
+                overlay.classList.add('active');
+            });
+        });
+        
+        closeButton.addEventListener('click', function() {
+            overlay.classList.remove('active');
+        });
+        
+        // Close on outside click
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                overlay.classList.remove('active');
+            }
+        });
+        
+        // Close with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                overlay.classList.remove('active');
+            }
+        });
+    });
+</script>
+<script>
+    // Load Featured Projects
+    document.addEventListener("DOMContentLoaded", async function() {
+        const container = document.getElementById('recentProjectsContainer');
+        
+        try {
+            // Get featured projects from database using featuredOnly option
+            const result = await Database.projects.getAll({ featuredOnly: true });
+            
+            if (!result.success) {
+                throw new Error(result.error);
+            }
+            
+            const featuredProjects = result.data.slice(0, 6); // Show max 6 projects
+            
+            if (featuredProjects.length === 0) {
+                container.innerHTML = '<p class="no-projects">No featured projects at the moment</p>';
+                return;
+            }
+            
+            // Create project cards matching "Some of my Projects" design
+            container.innerHTML = featuredProjects.map(project => {
+                const statusBadge = project.status === 'completed' ? '✓ Completed' : 
+                                   project.status === 'in-progress' ? '🔨 In Progress' : 
+                                   '📋 Planned';
+                
+                const projectUrl = project.project_url || '#';
+                const imageUrl = project.image_url || './assets/img/placeholder.png';
+                
+                return `
+                    <div class="project-card" onclick="window.open('${projectUrl}', '_blank')">
+                        <img src="${imageUrl}" alt="${project.title}" onerror="this.src='./assets/img/placeholder.png'">
+                        <div class="project-status">${statusBadge}</div>
+                        <div class="project-overlay">
+                            ${project.description || project.title}
+                        </div>
+                        <span class="click-me">Click me</span>
+                    </div>
+                `;
+            }).join('');
+            
+        } catch (error) {
+            console.error('Error loading featured projects:', error);
+            container.innerHTML = '<p class="no-projects">Error loading projects</p>';
+        }
+    });
+</script>
+<script>
+    // Request Modal functionality
+    document.addEventListener("DOMContentLoaded", function() {
+        const requestModal = document.getElementById('requestModal');
+        const openRequestBtn = document.getElementById('openRequestModal');
+        const closeRequestBtn = document.getElementById('closeRequestModal');
+        const cancelRequestBtn = document.getElementById('cancelRequestBtn');
+        const requestForm = document.getElementById('requestForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // Open modal
+        openRequestBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            requestModal.classList.add('active');
+            requestForm.style.display = 'flex';
+            successMessage.style.display = 'none';
+        });
+
+        // Close modal
+        function closeModal() {
+            requestModal.classList.remove('active');
+            requestForm.reset();
+        }
+
+        closeRequestBtn.addEventListener('click', closeModal);
+        cancelRequestBtn.addEventListener('click', closeModal);
+
+        // Close on outside click
+        requestModal.addEventListener('click', function(e) {
+            if (e.target === requestModal) {
+                closeModal();
+            }
+        });
+
+        // Close with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && requestModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // Handle form submission
+        requestForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = requestForm.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            const formData = {
+                name: document.getElementById('requestName').value,
+                email: document.getElementById('requestEmail').value,
+                subject: document.getElementById('requestSubject').value,
+                message: document.getElementById('requestMessage').value,
+                request_type: document.getElementById('requestType').value,
+                priority: document.getElementById('requestPriority').value,
+                deadline: document.getElementById('requestDeadline').value || null,
+                offered_price: document.getElementById('requestPrice').value || null
+            };
+
+            try {
+                const result = await Database.requests.create(formData);
+
+                if (result.success) {
+                    console.log('✓ Request saved to database:', result.data);
+                    
+                    requestForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+
+                    setTimeout(() => {
+                        closeModal();
+                        requestForm.style.display = 'flex';
+                        successMessage.style.display = 'none';
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Send Request';
+                    }, 3000);
+                } else {
+                    throw new Error(result.error || 'Failed to submit request');
+                }
+            } catch (error) {
+                console.error('Error submitting request:', error);
+                alert('Sorry, there was an error submitting your request. Please try again or contact me directly via email.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Request';
+            }
+        });
+    });
+</script>
+
+
+</html>
